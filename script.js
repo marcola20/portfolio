@@ -46,7 +46,8 @@ document.addEventListener("DOMContentLoaded", function () {
       certificacao2Emissor: "Google, via Coursera",
       certificacao2Data: "Ago 2026",
       certificacao2Descricao: "Certificado profissional do Google composto por sete cursos sobre aplicação de IA generativa ao trabalho: brainstorming, pesquisa, comunicação, criação de conteúdo e análise de dados. Complementa a experiência prática com LLMs demonstrada no projeto Extrator de Documentos Financeiros.",
-      certificacao2LinkTexto: "Ver credencial"
+      certificacao2LinkTexto: "Ver credencial",
+      certificacaoSelo: "Artigo publicado"
     },
     en: {
       csharp: `C# is a modern, statically-typed, object-oriented language widely used in building robust desktop and backend applications.<br><br><strong>My experience:</strong> I've worked with C# since the beginning of my career, building solid enterprise systems — especially in the financial sector — using layered architecture, SOLID principles, and API integrations. In the BitBeak project, I used Entity Framework for clean and efficient persistence.`,
@@ -89,7 +90,8 @@ document.addEventListener("DOMContentLoaded", function () {
       certificacao2Emissor: "Google, via Coursera",
       certificacao2Data: "Aug 2026",
       certificacao2Descricao: "Google professional certificate made up of seven courses on applying generative AI to work: brainstorming, research, communication, content creation and data analysis. It complements the hands-on LLM experience demonstrated in the Financial Document Extractor project.",
-      certificacao2LinkTexto: "View credential"
+      certificacao2LinkTexto: "View credential",
+      certificacaoSelo: "Published paper"
     }
   };
 
@@ -107,25 +109,30 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     const titulo = document.querySelector("#conhecimentos h2");
-    if (titulo) titulo.textContent = textos[lang].conhecimentosTitulo;
+    if (titulo) definirTitulo(titulo, textos[lang].conhecimentosTitulo);
 
     const tituloProjetos = document.querySelector("#projetos h2");
-    if (tituloProjetos) tituloProjetos.textContent = textos[lang].projetosTitulo;
+    if (tituloProjetos) definirTitulo(tituloProjetos, textos[lang].projetosTitulo);
 
     document.querySelector("#home p").innerHTML = textos[lang].heroTexto;
 
-    document.querySelectorAll("#home a")[0].textContent = textos[lang].heroBotaoContato;
-    document.querySelectorAll("#home a")[1].textContent = textos[lang].heroBotaoCV;
+    document.querySelector("#home .btn-contato-label").textContent = textos[lang].heroBotaoContato;
+    document.querySelectorAll("#home .btn-cv-label").forEach(s => s.textContent = textos[lang].heroBotaoCV);
 
     const ativo = document.querySelector(".conhecimento-card.ativo");
     const key = ativo?.dataset?.tecnologia || "html";
     texto.innerHTML = textos[lang][key] + `<br><br><span class="text-sm text-gray-400">${textos[lang].legenda}</span>`;
 
-    document.getElementById("currentFlag").src = lang === "pt" ? "https://flagcdn.com/16x12/br.png" : "https://flagcdn.com/16x12/gb.png";
+    // srcset também precisa trocar: em telas de alta densidade o navegador usa ele, não o src
+    const pais = lang === "pt" ? "br" : "gb";
+    const bandeira = document.getElementById("currentFlag");
+    bandeira.src = `https://flagcdn.com/16x12/${pais}.png`;
+    bandeira.srcset = `https://flagcdn.com/32x24/${pais}.png 2x, https://flagcdn.com/48x36/${pais}.png 3x`;
+    bandeira.alt = pais.toUpperCase();
     document.getElementById("currentLang").textContent = lang.toUpperCase();
 
     const tituloExp = document.getElementById("experienciasTitulo");
-    if (tituloExp) tituloExp.textContent = lang === "pt" ? "EXPERIÊNCIA" : "EXPERIENCE";
+    if (tituloExp) definirTitulo(tituloExp, lang === "pt" ? "EXPERIÊNCIA" : "EXPERIENCE");
     renderizarExperiencias(lang);
 
     traduzirFormacao(lang);
@@ -134,7 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function traduzirFormacao(lang) {
     const formacaoTitulo = document.getElementById("formacaoTitulo");
-    if (formacaoTitulo) formacaoTitulo.textContent = textos[lang].formacaoTitulo;
+    if (formacaoTitulo) definirTitulo(formacaoTitulo, textos[lang].formacaoTitulo);
 
     const academicoDivTitle = document.getElementById("academicoDivTitle");
     if (academicoDivTitle) academicoDivTitle.textContent = textos[lang].academicoDivTitle;
@@ -172,7 +179,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const certificacaoArtigoTexto = document.getElementById("certificacaoArtigoTexto");
     if (certificacaoArtigoTexto) certificacaoArtigoTexto.textContent = textos[lang].certificacaoArtigoTexto;
 
-    ["certificacao2Titulo", "certificacao2Emissor", "certificacao2Data", "certificacao2Descricao", "certificacao2LinkTexto"].forEach(id => {
+    ["certificacao2Titulo", "certificacao2Emissor", "certificacao2Data", "certificacao2Descricao", "certificacao2LinkTexto", "certificacaoSelo"].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.textContent = textos[lang][id];
     });
@@ -201,12 +208,17 @@ document.addEventListener("DOMContentLoaded", function () {
   if (typed2) { typed2.destroy(); typed2 = null; }
   if (typed3) { typed3.destroy(); typed3 = null; }
 
+  // Cada linha leva uma cópia invisível do texto final, que já reserva a altura
+  // do título. A digitação acontece por cima dela, então o parágrafo e os
+  // botões não são empurrados para baixo enquanto o texto aparece (CLS).
   const h1 = document.querySelector("h1");
-  h1.innerHTML = `
-    <div id="linha1" class="hidden"></div>
-    <div id="linha2" class="hidden"></div>
-    <div id="linha3" class="hidden"></div>
-  `;
+  const semHtml = html => html.replace(/<[^>]+>/g, "");
+  h1.setAttribute("aria-label", frases[lang].map(semHtml).join(" "));
+  h1.innerHTML = frases[lang].map((frase, i) => `
+    <div class="linha-typed" aria-hidden="true">
+      <span class="linha-fantasma">${frase}</span>
+      <span id="linha${i + 1}" class="linha-digitada hidden"></span>
+    </div>`).join("");
 
   const l1 = document.getElementById("linha1");
   const l2 = document.getElementById("linha2");
@@ -248,6 +260,10 @@ document.addEventListener("DOMContentLoaded", function () {
       ultimoCard = card;
       const key = card.dataset.tecnologia;
       texto.innerHTML = textos[idiomaAtual][key] + `<br><br><span class="text-sm text-gray-400">${textos[idiomaAtual].legenda}</span>`;
+      // reinicia a animação curta de entrada do texto
+      texto.classList.remove("trocou");
+      void texto.offsetWidth;
+      texto.classList.add("trocou");
     });
 
     card.addEventListener("mouseleave", () => {
@@ -267,23 +283,43 @@ document.addEventListener("DOMContentLoaded", function () {
   const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
   const hamburgerLines = document.querySelectorAll(".hamburger-line");
 
+  const header = document.querySelector("[data-header]");
+
+  // O menu do celular abre como lista dentro da barra do header (como no SGA).
+  function definirMenuMobile(aberto, devolverFoco = false) {
+    mobileMenu.classList.toggle("hidden", !aberto);
+    header.classList.toggle("menu-aberto", aberto);
+    hamburger.setAttribute("aria-expanded", String(aberto));
+    hamburger.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    hamburgerLines[0].style.transform = aberto ? "translateY(7px) rotate(45deg)" : "";
+    hamburgerLines[1].style.opacity = aberto ? "0" : "";
+    hamburgerLines[2].style.transform = aberto ? "translateY(-7px) rotate(-45deg)" : "";
+    if (devolverFoco) hamburger.focus();
+  }
+
   function toggleMobileMenu() {
-    const isOpen = !mobileMenu.classList.contains("hidden");
-    if (isOpen) {
-      mobileMenu.classList.add("hidden");
-      hamburgerLines[0].style.transform = "";
-      hamburgerLines[1].style.opacity = "";
-      hamburgerLines[2].style.transform = "";
-    } else {
-      mobileMenu.classList.remove("hidden");
-      hamburgerLines[0].style.transform = "translateY(7px) rotate(45deg)";
-      hamburgerLines[1].style.opacity = "0";
-      hamburgerLines[2].style.transform = "translateY(-7px) rotate(-45deg)";
-    }
+    definirMenuMobile(mobileMenu.classList.contains("hidden"));
   }
 
   hamburger.addEventListener("click", toggleMobileMenu);
-  mobileNavLinks.forEach(link => link.addEventListener("click", toggleMobileMenu));
+  mobileNavLinks.forEach(link => link.addEventListener("click", () => definirMenuMobile(false)));
+
+  // fecha com Esc, clicando fora e ao voltar para a largura de desktop
+  header.addEventListener("keydown", e => {
+    if (e.key === "Escape" && header.classList.contains("menu-aberto")) definirMenuMobile(false, true);
+  });
+  document.addEventListener("click", e => {
+    if (header.classList.contains("menu-aberto") && !header.contains(e.target)) definirMenuMobile(false);
+    if (!e.target.closest("#langToggle, #langMenu")) document.getElementById("langMenu")?.classList.add("hidden");
+  });
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", e => {
+    if (e.matches) definirMenuMobile(false);
+  });
+
+  // Barra flutuante depois de rolar 40px
+  const atualizarHeader = () => header.classList.toggle("rolado", window.scrollY > 40);
+  window.addEventListener("scroll", atualizarHeader, { passive: true });
+  atualizarHeader();
 
   const langMenu = document.getElementById("langMenu");
   if (langMenu) {
@@ -524,12 +560,15 @@ document.querySelectorAll("#projetosWrapper > div").forEach(container => {
 
     projeto.botoes.forEach(botao => {
       const btn = document.createElement("a");
-      btn.className = "bg-[#F0A500] text-black px-4 py-2 rounded font-medium text-sm hover:bg-[#F0B433] transition";
+      btn.className = "bg-[#F0A500] text-black px-5 py-2 rounded-full font-medium text-sm hover:bg-[#F0B433] transition inline-flex items-center gap-2";
       btn.textContent = idiomaAtual === "pt" ? botao.label_pt : botao.label_en;
 
       if (botao.url) {
         btn.href = botao.url;
         btn.target = "_blank";
+        // Seta diagonal que sai e entra no hover (MicroKit preview-browser-button)
+        btn.classList.add("btn-externo");
+        btn.insertAdjacentHTML("beforeend", `<span class="btn-externo-setas" aria-hidden="true">${SETA_SVG.replace("<svg", '<svg class="seta-sai"')}${SETA_SVG.replace("<svg", '<svg class="seta-entra"')}</span>`);
       } else if (botao.href) {
         btn.href = botao.href;
         if (botao.download) {
@@ -547,31 +586,44 @@ document.querySelectorAll("#projetosWrapper > div").forEach(container => {
     });
 
 
-    modal.classList.remove("hidden");
+    abrirModal();
   });
 });
 
-document.getElementById("fecharModal").addEventListener("click", () => {
-  modal.classList.add("hidden");
-});
+// Abre e fecha com transição (fade + leve ampliação, ver styles.css).
+// O "hidden" só entra depois que a saída termina.
+let fecharModalTimer = 0;
+
+function abrirModal() {
+  clearTimeout(fecharModalTimer);
+  modal.classList.remove("hidden");
+  void modal.offsetWidth; // garante que a transição parte do estado fechado
+  modal.classList.add("aberto");
+}
+
+function fecharModal() {
+  if (modal.classList.contains("hidden")) return;
+  modal.classList.remove("aberto");
+  const espera = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 260;
+  clearTimeout(fecharModalTimer);
+  fecharModalTimer = setTimeout(() => modal.classList.add("hidden"), espera);
+}
+
+document.getElementById("fecharModal").addEventListener("click", fecharModal);
 
 modal.addEventListener("click", e => {
-  if (e.target === modal) {
-    modal.classList.add("hidden");
-  }
+  if (e.target === modal) fecharModal();
 });
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    modal.classList.add("hidden");
-  }
+  if (e.key === "Escape") fecharModal();
 });
 
 const experiencias = [
   {
     id: "azguidance",
     empresa: "AZ Guidance",
-    icon: "icons/azguidance_logo.png",
+    icon: "icons/azguidance_logo.webp",
     cargo_pt: "Engenheiro de Software na ",
     cargo_en: "Software Engineer at ",
     data_pt: "Dez 2024 — Atualmente",
@@ -582,7 +634,7 @@ const experiencias = [
   {
     id: "inspire",
     empresa: "Inspire Tech Company",
-    icon: "icons/inspire_logo.png",
+    icon: "icons/inspire_logo.webp",
     cargo_pt: "Engenheiro de Software na ",
     cargo_en: "Software Engineer at ",
     data_pt: "Abr 2024 — Dez 2024",
@@ -593,7 +645,7 @@ const experiencias = [
   {
     id: "spro",
     empresa: "Spro IT Solutions",
-    icon: "icons/spro_logo.png",
+    icon: "icons/spro_logo.webp",
     cargo_pt: "Desenvolvedor Back-End na ",
     cargo_en: "Back-End Developer at ",
     data_pt: "Jul 2022 — Abr 2024",
@@ -608,8 +660,10 @@ function renderizarExperiencias(lang) {
   if (!wrapper) return;
 
   wrapper.innerHTML = experiencias.map(exp => `
-    <div class="flex flex-row md:flex-row gap-4 sm:gap-6 items-start">
-      <img src="${exp.icon}" alt="${exp.empresa}" class="w-6 h-6 sm:w-12 sm:h-12 object-contain mt-1"/>
+    <div class="timeline-item flex flex-row gap-4 sm:gap-6 items-start">
+      <span class="timeline-marco">
+        <img src="${exp.icon}" alt="${exp.empresa}" class="w-5 h-5 sm:w-9 sm:h-9 object-contain"/>
+      </span>
       <div class="flex-1">
         <div class="flex justify-between flex-wrap items-center gap-x-2">
           <h3 class="text-base sm:text-2xl font-bold text-white">
@@ -623,7 +677,9 @@ function renderizarExperiencias(lang) {
         <p class="text-[#C5C5C5] mt-3 text-xs sm:text-sm leading-relaxed text-justify">${lang === "pt" ? exp.descricao_pt : exp.descricao_en}</p>
       </div>
     </div>
-  `).join("");
+  `).join("") + `<div class="timeline-trilho" aria-hidden="true"><span class="timeline-progresso"></span></div>`;
+
+  medirTimeline();
 }
 
  function traduzirFooter(lang) {
@@ -640,7 +696,12 @@ function renderizarExperiencias(lang) {
 // Back to top
 const backToTop = document.getElementById("backToTop");
 
-window.addEventListener("scroll", () => {
+// Anel em volta do botão mostra o quanto da página já foi lido
+const progressoAnel = backToTop.querySelector(".progresso-anel");
+let topoAgendado = false;
+
+function atualizarBotaoTopo() {
+  topoAgendado = false;
   if (window.scrollY > 300) {
     backToTop.classList.remove("hidden");
     backToTop.classList.add("flex");
@@ -648,7 +709,17 @@ window.addEventListener("scroll", () => {
     backToTop.classList.add("hidden");
     backToTop.classList.remove("flex");
   }
-});
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const lido = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+  progressoAnel.style.strokeDashoffset = String(100 - lido * 100);
+}
+
+window.addEventListener("scroll", () => {
+  if (topoAgendado) return;
+  topoAgendado = true;
+  requestAnimationFrame(atualizarBotaoTopo);
+}, { passive: true });
+atualizarBotaoTopo();
 
 backToTop.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -656,11 +727,10 @@ backToTop.addEventListener("click", () => {
 
 // Theme toggle
 const themeToggle = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
 
+// Os ícones de sol e lua trocam pelo CSS (body.light-mode), sem emoji.
 function applyTheme(isDark) {
   document.body.classList.toggle("light-mode", !isDark);
-  themeIcon.textContent = isDark ? "☀️" : "🌙";
   localStorage.setItem("theme", isDark ? "dark" : "light");
 }
 
@@ -672,41 +742,397 @@ themeToggle.addEventListener("click", () => {
   applyTheme(isLight);
 });
 
-// Fade-in on scroll
-const fadeObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      fadeObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-document.querySelectorAll("section, footer").forEach(el => {
-  el.classList.add("fade-section");
-  fadeObserver.observe(el);
+// Seta (lucide arrow-right, ISC) usada nos botões externos do modal
+const SETA_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+
+// ── Títulos das seções: bloco dourado que se abre ao entrar na tela
+// O texto vai num <span> para o bloco (::after) cobrir só o título.
+function definirTitulo(el, texto) {
+  const span = el.querySelector(".titulo-texto");
+  (span || el).textContent = texto;
+}
+
+const titulosRevela = ["#conhecimentos h2", "#projetos h2", "#experienciasTitulo", "#formacaoTitulo"]
+  .map(sel => document.querySelector(sel))
+  .filter(Boolean);
+
+const tituloObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("revelado");
+    tituloObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.6 });
+
+titulosRevela.forEach(h2 => {
+  const span = document.createElement("span");
+  span.className = "titulo-texto";
+  span.textContent = h2.textContent;
+  h2.textContent = "";
+  h2.appendChild(span);
+  h2.classList.add("titulo-revela");
+  tituloObserver.observe(h2);
 });
+
+// ── Experiências: linha do tempo que se preenche conforme a rolagem
+let timelineAgendada = false;
+
+function medirTimeline() {
+  const wrapper = document.getElementById("experienciasWrapper");
+  const trilho = wrapper?.querySelector(".timeline-trilho");
+  const marcos = wrapper?.querySelectorAll(".timeline-marco");
+  if (!trilho || !marcos.length) return;
+
+  const primeiro = marcos[0];
+  const ultimo = marcos[marcos.length - 1];
+  // os marcos têm position: relative, então o offsetParent deles é o próprio wrapper
+  const topo = primeiro.offsetTop + primeiro.offsetHeight / 2;
+  const fim = ultimo.offsetTop + ultimo.offsetHeight / 2;
+  trilho.style.top = `${topo}px`;
+  trilho.style.height = `${fim - topo}px`;
+  atualizarTimeline();
+}
+
+function atualizarTimeline() {
+  timelineAgendada = false;
+  const wrapper = document.getElementById("experienciasWrapper");
+  const trilho = wrapper?.querySelector(".timeline-trilho");
+  if (!trilho) return;
+
+  const linha = window.innerHeight * 0.55;
+  const r = trilho.getBoundingClientRect();
+  const p = r.height > 0 ? Math.min(1, Math.max(0, (linha - r.top) / r.height)) : 0;
+  trilho.querySelector(".timeline-progresso").style.transform = `scaleY(${p})`;
+
+  wrapper.querySelectorAll(".timeline-item").forEach(item => {
+    const m = item.querySelector(".timeline-marco").getBoundingClientRect();
+    item.classList.toggle("passou", m.top + m.height / 2 <= linha);
+  });
+}
+
+window.addEventListener("scroll", () => {
+  if (timelineAgendada) return;
+  timelineAgendada = true;
+  requestAnimationFrame(atualizarTimeline);
+}, { passive: true });
+
+new ResizeObserver(() => medirTimeline()).observe(document.getElementById("experienciasWrapper"));
+
+// ── Menu: sublinhado dourado que desliza até o link ativo
+const navLinks = document.querySelector("nav .nav-links");
+const navSublinhado = document.createElement("span");
+navSublinhado.className = "nav-sublinhado";
+navSublinhado.setAttribute("aria-hidden", "true");
+navLinks.appendChild(navSublinhado);
+
+function moverSublinhado(link) {
+  if (!link) {
+    navSublinhado.style.opacity = "0";
+    return;
+  }
+  navSublinhado.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth / 100})`;
+  navSublinhado.style.opacity = "1";
+}
+
+const linkAtivo = () => navLinks.querySelector("a.nav-ativo");
+
+// Uma regra só decide onde o sublinhado fica: link sob o mouse, senão o link
+// focado pelo teclado, senão o da seção ativa. Assim nenhum evento isolado
+// (como o blur que o navegador dispara ao seguir a âncora) o tira do lugar.
+function atualizarSublinhado() {
+  let focado = null;
+  try { focado = navLinks.querySelector("a:focus-visible"); } catch (e) { /* navegador sem :focus-visible */ }
+  moverSublinhado(navLinks.querySelector("a:hover") || focado || linkAtivo());
+}
+
+const atualizarSublinhadoDepois = () => requestAnimationFrame(atualizarSublinhado);
+
+navLinks.querySelectorAll("a").forEach(a => {
+  a.addEventListener("mouseenter", () => moverSublinhado(a));
+  a.addEventListener("mouseleave", atualizarSublinhadoDepois);
+  a.addEventListener("focus", atualizarSublinhadoDepois);
+  a.addEventListener("blur", atualizarSublinhadoDepois);
+});
+
+// a largura dos links muda na troca de idioma e no redimensionamento
+new ResizeObserver(atualizarSublinhado).observe(navLinks);
+navLinks.querySelectorAll("a").forEach(a => new ResizeObserver(atualizarSublinhado).observe(a));
+
+// ── Projetos: capa em vídeo (substitui a GIF de 1,7 MB)
+// Só baixa e toca quando o card está perto da tela e pausa quando sai.
+// Com "menos movimento" fica só o pôster parado.
+if (!menosMovimento && "IntersectionObserver" in window) {
+  const videoObserver = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { rootMargin: "200px 0px" });
+  document.querySelectorAll("#projetosWrapper video.capa-video").forEach(v => videoObserver.observe(v));
+}
+
+// ── Projetos: card que afunda sob o ponteiro (adaptado do Bencho tilt, MIT)
+// Só com mouse/caneta; no toque o card continua como antes.
+const podeInclinar = !menosMovimento && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (podeInclinar) {
+  const TILT = 8;      // graus no máximo em cada eixo
+  const SINK = 14;     // quanto o card recua (px) enquanto é tocado
+  const K = 0.16;      // rigidez da mola
+  const D = 0.72;      // quanto da velocidade sobra por quadro
+
+  document.querySelectorAll("#projetosWrapper > div[data-id]").forEach(frame => {
+    const card = frame.querySelector(".group");
+    if (!card) return;
+
+    frame.classList.add("tilt-frame");
+    const sheen = document.createElement("span");
+    sheen.className = "tilt-sheen";
+    sheen.setAttribute("aria-hidden", "true");
+    sheen.innerHTML = `<span class="tilt-dent"></span><span class="tilt-rim"></span>`;
+    card.querySelector("img, video").after(sheen);
+    const dent = sheen.firstElementChild;
+    const rim = sheen.lastElementChild;
+
+    // estado: posição do ponteiro (-1..1) e o quanto o efeito está aplicado (0..1)
+    const alvo = { x: 0, y: 0, l: 0 };
+    const atual = { x: 0, y: 0, l: 0 };
+    const vel = { x: 0, y: 0, l: 0 };
+    let raf = 0;
+    let anterior = 0;
+
+    function desenhar() {
+      const w = card.offsetWidth;
+      const h = card.offsetHeight;
+      card.style.transform = `translateZ(${-SINK * atual.l}px) rotateX(${-atual.y * TILT}deg) rotateY(${atual.x * TILT}deg)`;
+      dent.style.transform = `translate(${atual.x * w / 2}px, ${atual.y * h / 2}px)`;
+      rim.style.transform = `translate(${-atual.x * w / 2}px, ${-atual.y * h / 2}px)`;
+      dent.style.opacity = rim.style.opacity = atual.l;
+    }
+
+    function passo(t) {
+      const dt = anterior ? Math.min(2.5, Math.max(0, (t - anterior) / 16.67)) : 1;
+      anterior = t;
+      let parado = true;
+      for (const eixo of ["x", "y", "l"]) {
+        vel[eixo] += (alvo[eixo] - atual[eixo]) * K * dt;
+        vel[eixo] *= Math.pow(D, dt);
+        atual[eixo] += vel[eixo] * dt;
+        if (Math.abs(alvo[eixo] - atual[eixo]) < 0.001 && Math.abs(vel[eixo]) < 0.001) {
+          atual[eixo] = alvo[eixo];
+          vel[eixo] = 0;
+        } else {
+          parado = false;
+        }
+      }
+      desenhar();
+      if (parado) {
+        raf = 0;
+        anterior = 0;
+        if (atual.l === 0) card.style.transform = "";
+        return;
+      }
+      raf = requestAnimationFrame(passo);
+    }
+
+    const animar = () => { if (!raf) raf = requestAnimationFrame(passo); };
+
+    frame.addEventListener("pointermove", e => {
+      if (e.pointerType === "touch") return;
+      const r = frame.getBoundingClientRect();
+      alvo.x = Math.min(1, Math.max(-1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      alvo.y = Math.min(1, Math.max(-1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      alvo.l = 1;
+      animar();
+    });
+
+    const soltar = () => { alvo.x = 0; alvo.y = 0; alvo.l = 0; animar(); };
+    frame.addEventListener("pointerout", e => {
+      if (!e.relatedTarget || !frame.contains(e.relatedTarget)) soltar();
+    });
+    frame.addEventListener("pointercancel", soltar);
+  });
+}
 
 // Active nav link on scroll
 const secoes = ["home", "conhecimentos", "projetos", "experiencias", "formacao"];
 
-const navObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    const id = entry.target.id;
-    const idx = secoes.indexOf(id);
-    if (idx === -1) return;
+// A seção ativa é a última cujo topo já passou de uma linha a 35% da tela.
+// Antes era "40% da seção visível", o que seções altas (Formação) nem sempre
+// atingem. No fim da página, a última seção fica ativa.
+const secoesEl = secoes.map(id => document.getElementById(id)).filter(Boolean);
+let secaoAtiva = -1;
+let navAgendado = false;
 
-    document.querySelectorAll("nav a").forEach((a, i) => {
-      a.classList.toggle("nav-ativo", i === idx);
+// Depois de um clique no menu, a seção clicada fica marcada até a rolagem
+// suave parar, para o destaque não passar pelas seções do caminho.
+let secaoTravada = -1;
+let destravarTimer = 0;
+
+function marcarSecao(idx) {
+  if (idx === secaoAtiva) return;
+  secaoAtiva = idx;
+  document.querySelectorAll("nav a").forEach((a, i) => {
+    a.classList.toggle("nav-ativo", i === idx);
+  });
+  document.querySelectorAll(".mobile-nav-link").forEach((a, i) => {
+    a.classList.toggle("nav-ativo", i === idx);
+  });
+  atualizarSublinhado();
+}
+
+function secaoNaTela() {
+  const linha = window.innerHeight * 0.35;
+  let idx = 0;
+  secoesEl.forEach((el, i) => {
+    if (el.getBoundingClientRect().top <= linha) idx = i;
+  });
+  const noFim = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  return noFim ? secoesEl.length - 1 : idx;
+}
+
+function atualizarSecaoAtiva() {
+  navAgendado = false;
+  const idx = secaoNaTela();
+  if (secaoTravada !== -1) {
+    // a trava sai quando a seção clicada chega ao lugar
+    if (idx !== secaoTravada) return;
+    secaoTravada = -1;
+    clearTimeout(destravarTimer);
+  }
+  marcarSecao(idx);
+}
+
+function destravar() {
+  if (secaoTravada === -1) return;
+  secaoTravada = -1;
+  clearTimeout(destravarTimer);
+  atualizarSecaoAtiva();
+}
+
+document.querySelectorAll("nav a, .mobile-nav-link").forEach(a => {
+  a.addEventListener("click", () => {
+    const idx = secoes.indexOf((a.getAttribute("href") || "").replace("#", ""));
+    if (idx === -1) return;
+    secaoTravada = idx;
+    marcarSecao(idx);
+    // rede de segurança: a rolagem suave nunca leva tanto tempo
+    clearTimeout(destravarTimer);
+    destravarTimer = setTimeout(destravar, 3000);
+  });
+});
+
+// Se o próprio usuário rolar no meio do caminho, a trava sai na hora.
+["wheel", "touchstart", "keydown"].forEach(tipo =>
+  window.addEventListener(tipo, destravar, { passive: true })
+);
+
+window.addEventListener("scroll", () => {
+  if (navAgendado) return;
+  navAgendado = true;
+  requestAnimationFrame(atualizarSecaoAtiva);
+}, { passive: true });
+window.addEventListener("resize", atualizarSecaoAtiva);
+atualizarSecaoAtiva();
+
+// ── Formação: brilho dourado que acompanha o mouse dentro de cada card
+// Só com mouse/caneta e sem "menos movimento". Move com transform (sem layout).
+if (!menosMovimento && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".form-card").forEach(card => {
+    const luz = document.createElement("span");
+    luz.className = "form-card-luz";
+    luz.setAttribute("aria-hidden", "true");
+    card.prepend(luz);
+    const metade = 210; // metade do tamanho do brilho (420px no CSS)
+
+    card.addEventListener("pointermove", e => {
+      if (e.pointerType === "touch") return;
+      const r = card.getBoundingClientRect();
+      luz.style.transform = `translate(${e.clientX - r.left - metade}px, ${e.clientY - r.top - metade}px)`;
+      card.classList.add("aceso");
     });
-    document.querySelectorAll(".mobile-nav-link").forEach((a, i) => {
-      a.classList.toggle("nav-ativo", i === idx);
+    card.addEventListener("pointerleave", () => card.classList.remove("aceso"));
+  });
+}
+
+// ── Conhecimentos: destaque que desliza entre os cards
+// Adaptado do MicroKit hover-glide-cards (microkit.co, MIT, autor henriquegpb).
+// O destaque só aparece através do formato dos cards (máscara SVG), então ao
+// cruzar o espaço entre dois cards ele some de um e preenche o outro.
+(function iniciarGlide() {
+  const host = document.querySelector(".glide-host");
+  const camada = host?.querySelector(".glide-camada");
+  const destaque = host?.querySelector(".glide-destaque");
+  if (!host || !camada || !destaque) return;
+
+  const tiles = [...host.querySelectorAll(".conhecimento-card")];
+  let ativo = -1;
+  let visivel = false;
+
+  const posicao = (tile) => {
+    const b = host.getBoundingClientRect();
+    const r = tile.getBoundingClientRect();
+    return { x: r.left - b.left - host.clientLeft, y: r.top - b.top - host.clientTop, w: r.width, h: r.height };
+  };
+
+  function desenharMascara() {
+    const formas = tiles.map(tile => {
+      const { x, y, w, h } = posicao(tile);
+      const raio = parseFloat(getComputedStyle(tile).borderTopLeftRadius) || 0;
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${raio}"/>`;
+    }).join("");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${host.scrollWidth}" height="${host.scrollHeight}">${formas}</svg>`;
+    const imagem = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    camada.style.width = `${host.scrollWidth}px`;
+    camada.style.height = `${host.scrollHeight}px`;
+    camada.style.setProperty("mask-image", imagem);
+    camada.style.setProperty("-webkit-mask-image", imagem);
+  }
+
+  function posicionar() {
+    const tile = tiles[ativo];
+    if (!tile) return;
+    const { x, y, w, h } = posicao(tile);
+    // a primeira aparição surge no lugar; vir deslizando de onde estava antes parece erro
+    if (!visivel) destaque.style.transition = "opacity 180ms ease";
+    destaque.style.transform = `translate(${x}px, ${y}px)`;
+    destaque.style.width = `${w}px`;
+    destaque.style.height = `${h}px`;
+    if (!visivel) {
+      void destaque.offsetWidth;
+      destaque.style.transition = "";
+      visivel = true;
+    }
+    destaque.dataset.visivel = "";
+  }
+
+  function esconder() {
+    visivel = false;
+    delete destaque.dataset.visivel;
+  }
+
+  ["pointerover", "focusin"].forEach(tipo => {
+    host.addEventListener(tipo, e => {
+      const tile = e.target instanceof Element ? e.target.closest(".conhecimento-card") : null;
+      const idx = tile ? tiles.indexOf(tile) : -1;
+      if (idx < 0) return;
+      if (!visivel || idx !== ativo) desenharMascara();
+      ativo = idx;
+      posicionar();
     });
   });
-}, { threshold: 0.4 });
+  host.addEventListener("pointerleave", esconder);
+  host.addEventListener("focusout", e => {
+    const dentro = e.relatedTarget instanceof Node && host.contains(e.relatedTarget);
+    if (!dentro && !host.matches(":hover")) esconder();
+  });
 
-secoes.forEach(id => {
-  const el = document.getElementById(id);
-  if (el) navObserver.observe(el);
-});
+  // a grade muda de formato no redimensionamento
+  new ResizeObserver(() => {
+    if (!visivel) return;
+    desenharMascara();
+    posicionar();
+  }).observe(host);
+})();

@@ -1,3 +1,32 @@
+/* Ubuntu (Ubuntu Font Licence 1.0, ver fonts/LICENSE-ubuntu-font.txt),
+   subconjunto latino, os mesmos arquivos que o Google Fonts servia */
+@font-face {
+  font-family: 'Ubuntu';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/ubuntu-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Ubuntu';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/ubuntu-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Ubuntu';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/ubuntu-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -38,8 +67,6 @@ body
   border-radius: inherit;
   padding: 2px;
   background: linear-gradient(270deg, #CF7500, #F0A500, #CF7500);
-  background-size: 600% 600%;
-  animation: borderAnimation 6s linear infinite;
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -49,27 +76,11 @@ body
   z-index: 1;
 }
 
-.conhecimento-card:hover::before {
-  opacity: 1;
-}
-
-.conhecimento-card:hover {
-  transform: scale(1.1);
-}
-
+/* O hover (borda + zoom) deu lugar ao destaque que desliza entre os cards
+   (.glide-*). A borda fica só no card cujo texto está aberto. */
 .conhecimento-card.ativo::before {
   opacity: 1;
-  animation: none;
   background: linear-gradient(90deg, #CF7500, #F0A500, #CF7500);
-}
-
-@keyframes borderAnimation {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 400% 50%;
-  }
 }
 
 /* ── Light mode overrides ── */
@@ -79,20 +90,22 @@ body.light-mode {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-body.light-mode nav,
-body.light-mode #mobileMenu {
-  background-color: #e8e5e0 !important;
+/* o header claro fica em .header-barra (ver "Header no estilo do SGA") */
+body.light-mode nav a,
+body.light-mode .mobile-nav-link,
+body.light-mode .marca {
   color: #1a1a1a;
 }
 
-body.light-mode nav a,
-body.light-mode .mobile-nav-link {
-  color: #1a1a1a;
+body.light-mode nav a:hover,
+body.light-mode nav a.nav-ativo,
+body.light-mode .mobile-nav-link:hover,
+body.light-mode .mobile-nav-link.nav-ativo {
+  color: #CF7500;
 }
 
 body.light-mode #menuHamburger {
-  background-color: #e8e5e0;
-  border-color: #1a1a1a;
+  border-color: rgba(26, 26, 26, .35);
 }
 
 body.light-mode #menuHamburger .hamburger-line {
@@ -152,13 +165,8 @@ body.light-mode #modalProjeto .bg-\[\#222222\] {
 }
 
 /* Footer text links */
-body.light-mode footer .group span {
+body.light-mode footer .contato-texto {
   color: #1a1a1a !important;
-}
-
-/* Footer icons → invert to dark */
-body.light-mode footer .group img {
-  filter: brightness(0);
 }
 
 /* CNPJ badge in the footer */
@@ -200,25 +208,6 @@ body.light-mode #experienciasWrapper img {
   filter: brightness(0);
 }
 
-/* Hero buttons */
-body.light-mode #home a.bg-white {
-  background-color: #1a1a1a !important;
-  color: #ffffff !important;
-}
-body.light-mode #home a.bg-white:hover {
-  background-color: transparent !important;
-  color: #1a1a1a !important;
-  border-color: #1a1a1a !important;
-}
-body.light-mode #home a.border {
-  border-color: #1a1a1a !important;
-  color: #1a1a1a !important;
-}
-body.light-mode #home a.border:hover {
-  background-color: #1a1a1a !important;
-  color: #ffffff !important;
-}
-
 /* Conhecimentos cards */
 body.light-mode .conhecimento-card {
   background-color: #d4d0ca !important;
@@ -243,34 +232,77 @@ body.light-mode #backToTop svg {
 }
 
 body.light-mode #langToggle {
-  background-color: #e8e5e0;
   color: #1a1a1a;
-  border-color: #1a1a1a;
+  border-color: rgba(26, 26, 26, .35);
 }
 
 body.light-mode #langMenu {
   background-color: #e8e5e0;
-  border-color: #1a1a1a;
+  border-color: rgba(26, 26, 26, .35);
 }
 
 body.light-mode #langMenu [data-lang]:hover {
   background-color: #f4f2ef;
 }
 
-/* Fade-in on scroll */
-.fade-section {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+/* Fundo do topo: o mesmo brilho dourado do og-cover (canto superior direito)
+   e uma grade de pontos discreta que some em direção às bordas.
+   Tudo estático, só CSS. As outras seções continuam sólidas. */
+#home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 
-.fade-section.visible {
-  opacity: 1;
-  transform: translateY(0);
+#home::before,
+#home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#home::before {
+  background:
+    radial-gradient(600px circle at 88% 8%, rgba(240, 165, 0, .13), rgba(240, 165, 0, 0) 70%),
+    radial-gradient(500px circle at 8% 92%, rgba(240, 165, 0, .05), rgba(240, 165, 0, 0) 70%);
+}
+
+#home::after {
+  background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1.4px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+}
+
+body.light-mode #home::before {
+  background:
+    radial-gradient(600px circle at 88% 8%, rgba(207, 117, 0, .14), rgba(207, 117, 0, 0) 70%),
+    radial-gradient(500px circle at 8% 92%, rgba(207, 117, 0, .06), rgba(207, 117, 0, 0) 70%);
+}
+
+body.light-mode #home::after {
+  background-image: radial-gradient(rgba(26, 26, 26, .12) 1px, transparent 1.4px);
+}
+
+/* Título digitado do topo: a cópia invisível reserva o espaço (sem CLS) */
+.linha-typed {
+  position: relative;
+}
+
+.linha-fantasma {
+  visibility: hidden;
+}
+
+.linha-digitada {
+  position: absolute;
+  inset: 0;
 }
 
 /* Placeholder on cover images while loading */
-#projetosWrapper img.w-full {
+#projetosWrapper img.w-full,
+#projetosWrapper video.w-full {
   background-color: #2a2a2a;
 }
 
@@ -284,6 +316,131 @@ body.light-mode #langMenu [data-lang]:hover {
   border-color: #F0A500;
 }
 
+/* ══ Header no estilo do site do SGA ════════════════════════
+   No topo: barra de ponta a ponta com linha dourada embaixo.
+   Depois de rolar 40px (.rolado): a barra se solta das bordas e flutua,
+   com fundo translúcido desfocado, cantos arredondados e sombra.
+   A troca de forma (largura, margem, cantos) é uma transição única ao
+   passar dos 40px, não acompanha a rolagem. */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.header-barra {
+  width: 100%;
+  margin: 0 auto;
+  background: #222222;
+  border-bottom: 4px solid #F0A500;
+  transition:
+    width .35s cubic-bezier(.2, .8, .2, 1),
+    margin .35s cubic-bezier(.2, .8, .2, 1),
+    border-radius .35s,
+    background-color .35s,
+    box-shadow .35s,
+    border-bottom-width .35s;
+}
+
+.header-linha {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  transition: padding .35s;
+}
+
+.site-header.rolado .header-barra {
+  width: min(1280px, 100% - 24px);
+  margin-top: 10px;
+  border-bottom-width: 2px;
+  border-radius: 10px;
+  background: rgba(34, 34, 34, .86);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+.site-header.rolado .header-linha {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* a barra flutuante perde 12px de cada lado: o recuo interno cai junto
+   para o conteúdo não andar para o lado */
+@media (max-width: 1303px) {
+  .site-header.rolado .header-linha {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}
+
+/* menu do celular aberto: a barra cresce por cima da página */
+.site-header.menu-aberto .header-barra {
+  background: #222222;
+  max-height: calc(100dvh - 20px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* marca */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.marca-mv {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #F0A500, #CF7500);
+  color: #161513;
+  font-size: 15px;
+  letter-spacing: .02em;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+.site-header.rolado .marca-mv {
+  transform: scale(.88);
+}
+
+/* entre 1024 e 1279px o menu completo não cabe com o nome: fica só o MV */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .marca-nome {
+    display: none;
+  }
+}
+
+/* menu (desktop) */
+.menu {
+  flex-grow: 1;
+}
+
+.nav-links {
+  justify-content: center;
+}
+
+.menu-link {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color .15s;
+}
+
+.menu-link:hover {
+  color: #F0A500;
+}
+
 /* Active nav link */
 nav a.nav-ativo {
   color: #F0A500;
@@ -291,6 +448,121 @@ nav a.nav-ativo {
 
 #mobileMenu a.nav-ativo {
   color: #F0A500;
+}
+
+/* ações (idioma, CV, hambúrguer) */
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.btn-header {
+  align-items: center;
+  padding: 7px 16px;
+  border: 1px solid rgba(240, 165, 0, .65);
+  border-radius: 999px;
+  color: #F0A500;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+
+.btn-header:hover,
+.btn-header:focus-visible {
+  background-color: #F0A500;
+  color: #161513;
+}
+
+.btn-header:focus-visible,
+.menu-toggle:focus-visible,
+#langToggle:focus-visible,
+.marca:focus-visible {
+  outline: 2px solid #F0A500;
+  outline-offset: 3px;
+}
+
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  border-color: #F0A500;
+}
+
+/* menu do celular: lista dentro da barra */
+.menu-mobile {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 12px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.menu-mobile.hidden {
+  display: none;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 17px;
+  font-weight: 500;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  transition: color .15s;
+}
+
+.mobile-nav-link:hover {
+  color: #F0A500;
+}
+
+/* página atual: barra dourada à esquerda (como no SGA) */
+#mobileMenu a.nav-ativo {
+  box-shadow: inset 3px 0 0 #F0A500;
+  padding-left: 12px;
+}
+
+body.light-mode .header-barra {
+  background: #e8e5e0;
+  border-bottom-color: #CF7500;
+}
+
+body.light-mode .site-header.rolado .header-barra {
+  background: rgba(232, 229, 224, .88);
+  box-shadow: 0 10px 30px rgba(26, 26, 26, .12);
+}
+
+body.light-mode .site-header.menu-aberto .header-barra {
+  background: #e8e5e0;
+}
+
+body.light-mode .menu-mobile,
+body.light-mode .mobile-nav-link {
+  border-color: rgba(26, 26, 26, .1);
+}
+
+body.light-mode .btn-header {
+  color: #CF7500;
+  border-color: rgba(207, 117, 0, .6);
+}
+
+body.light-mode .btn-header:hover,
+body.light-mode .btn-header:focus-visible {
+  background-color: #CF7500;
+  color: #ffffff;
 }
 
 /* Modal scrollbar (only shows when the description is long) */
@@ -307,4 +579,890 @@ nav a.nav-ativo {
 #modalProjeto > div::-webkit-scrollbar-thumb {
   background: #F0A500;
   border-radius: 3px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   Microinterações
+   Adaptadas de MicroKit (microkit.co, MIT, autor henriquegpb)
+   e Bencho (bencho.dev, MIT). Cores no dourado do site.
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Hero: botão de contato
+   Baseado no MicroKit talk-arrow-reveal-button ───────────── */
+.btn-contato {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #161513;
+  font-weight: 700;
+}
+
+.btn-contato::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #CF7500, #F0A500);
+  opacity: 0;
+  transition: opacity .29s ease;
+}
+
+.btn-contato-label {
+  display: block;
+  white-space: nowrap;
+  transition: transform .46s cubic-bezier(.16, 1, .3, 1), opacity .22s ease;
+}
+
+.btn-contato-seta {
+  position: absolute;
+  display: flex;
+  color: #161513;
+  transform: translateX(-10rem);
+  transition: transform .46s cubic-bezier(.16, 1, .3, 1);
+}
+
+.btn-contato-seta svg {
+  display: block;
+  width: 48px;
+  height: auto;
+}
+
+.btn-contato:hover::before,
+.btn-contato:focus-visible::before {
+  opacity: 1;
+}
+
+.btn-contato:hover .btn-contato-label,
+.btn-contato:focus-visible .btn-contato-label {
+  opacity: 0;
+  transform: translateX(70%);
+}
+
+.btn-contato:hover .btn-contato-seta,
+.btn-contato:focus-visible .btn-contato-seta {
+  transform: translateX(0);
+}
+
+/* ── Hero: botão do CV
+   Baseado no MicroKit project-text-swap-button ──────────── */
+.btn-cv {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.btn-cv-label {
+  display: block;
+  white-space: nowrap;
+  transition: transform .36s cubic-bezier(.16, 1, .3, 1), opacity .22s ease;
+}
+
+.btn-cv-label--entra {
+  position: absolute;
+  color: #F0A500;
+  opacity: 0;
+  transform: translateY(160%);
+}
+
+.btn-cv:hover .btn-cv-label:not(.btn-cv-label--entra),
+.btn-cv:focus-visible .btn-cv-label:not(.btn-cv-label--entra) {
+  opacity: 0;
+  transform: translateY(-160%);
+}
+
+.btn-cv:hover .btn-cv-label--entra,
+.btn-cv:focus-visible .btn-cv-label--entra {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn-contato:focus-visible,
+.btn-cv:focus-visible {
+  outline: 2px solid #F0A500;
+  outline-offset: 4px;
+}
+
+body.light-mode .btn-contato {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+body.light-mode .btn-contato-seta {
+  color: #1a1a1a;
+}
+
+body.light-mode .btn-cv {
+  border-color: #1a1a1a;
+  color: #1a1a1a;
+}
+
+body.light-mode .btn-cv-label--entra {
+  color: #CF7500;
+}
+
+/* ── Menu: sublinhado que desliza até o link ativo
+   Baseado no MicroKit sliding-underline-tabs ────────────── */
+.nav-links {
+  position: relative;
+}
+
+.nav-sublinhado {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  /* o space-x-16 do menu põe margem em todo filho depois do primeiro,
+     inclusive neste; sem isso ele fica 4rem à direita do link */
+  margin: 0 !important;
+  width: 100px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #CF7500, #F0A500);
+  transform-origin: 0 50%;
+  transform: translateX(0) scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .75s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+}
+
+/* ── Títulos das seções: bloco dourado que se abre ───────── */
+.titulo-revela {
+  position: relative;
+  width: fit-content;
+}
+
+.titulo-revela .titulo-texto {
+  display: inline-block;
+  opacity: 0;
+}
+
+.titulo-revela::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.15em;
+  right: -0.15em;
+  background: linear-gradient(90deg, #CF7500, #F0A500);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.titulo-revela.revelado::after {
+  animation: tituloBloco .9s cubic-bezier(.76, 0, .24, 1) forwards;
+}
+
+.titulo-revela.revelado .titulo-texto {
+  animation: tituloTexto .9s linear forwards;
+}
+
+@keyframes tituloBloco {
+  0%     { transform: scaleX(0); transform-origin: left center; }
+  50%    { transform: scaleX(1); transform-origin: left center; }
+  50.01% { transform: scaleX(1); transform-origin: right center; }
+  100%   { transform: scaleX(0); transform-origin: right center; }
+}
+
+@keyframes tituloTexto {
+  0%, 49% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+
+/* ── Experiências: linha do tempo que se preenche ao rolar ─ */
+#experienciasWrapper {
+  position: relative;
+  --marco: 40px;
+  --timeline-fundo: #161513;
+}
+
+@media (min-width: 640px) {
+  #experienciasWrapper {
+    --marco: 64px;
+  }
+}
+
+#experienciasWrapper .timeline-trilho {
+  position: absolute;
+  left: calc(var(--marco) / 2 - 1px);
+  top: 0;
+  width: 2px;
+  height: 0;
+  margin: 0;
+  background-color: #2A2A2A;
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.timeline-progresso {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #F0A500, #CF7500);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.timeline-marco {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--marco);
+  height: var(--marco);
+  border-radius: 999px;
+  border: 2px solid #2A2A2A;
+  background-color: var(--timeline-fundo);
+}
+
+.timeline-marco::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid #F0A500;
+  box-shadow: 0 0 14px rgba(240, 165, 0, .35);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.timeline-item.passou .timeline-marco::after {
+  opacity: 1;
+}
+
+body.light-mode #experienciasWrapper {
+  --timeline-fundo: #f4f2ef;
+}
+
+body.light-mode .timeline-marco {
+  border-color: #d4d0ca;
+}
+
+body.light-mode #experienciasWrapper .timeline-trilho {
+  background-color: #d4d0ca;
+}
+
+body.light-mode .timeline-marco::after {
+  border-color: #CF7500;
+}
+
+/* ── Projetos: card que afunda sob o ponteiro
+   Baseado no Bencho tilt ─────────────────────────────────── */
+.tilt-frame {
+  perspective: 800px;
+}
+
+.tilt-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tilt-dent,
+.tilt-rim {
+  position: absolute;
+  opacity: 0;
+}
+
+.tilt-dent {
+  left: 8%;
+  top: 16%;
+  width: 84%;
+  height: 68%;
+  background: radial-gradient(closest-side, rgba(9, 14, 28, .33), rgba(9, 14, 28, 0));
+}
+
+.tilt-rim {
+  left: -2%;
+  top: 8%;
+  width: 104%;
+  height: 84%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0));
+}
+
+/* ── Rodapé: ícone sobe e a seta entra
+   Baseado no MicroKit social-icon-buttons ───────────────── */
+.contato-circulo {
+  position: relative;
+  display: block;
+}
+
+.contato-circulo::before,
+.contato-circulo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.contato-circulo::before {
+  border: 1px solid #F0A500;
+  z-index: 1;
+}
+
+.contato-circulo::after {
+  box-shadow: 0 0 18px rgba(240, 165, 0, .45);
+}
+
+.contato-janela {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.contato-icone,
+.contato-seta {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+.contato-icone {
+  color: #D9D9D9;
+}
+
+.contato-seta {
+  color: #F0A500;
+  transform: translateY(260%);
+}
+
+.contato-icone svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contato-seta svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 640px) {
+  .contato-icone svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.contato-link:hover .contato-circulo::before,
+.contato-link:hover .contato-circulo::after,
+.contato-link:focus-visible .contato-circulo::before,
+.contato-link:focus-visible .contato-circulo::after {
+  opacity: 1;
+}
+
+.contato-link:hover .contato-icone,
+.contato-link:focus-visible .contato-icone {
+  transform: translateY(-260%);
+}
+
+.contato-link:hover .contato-seta,
+.contato-link:focus-visible .contato-seta {
+  transform: translateY(0);
+}
+
+.contato-link:focus-visible {
+  outline: 2px solid #F0A500;
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+body.light-mode .contato-icone {
+  color: #1a1a1a;
+}
+
+body.light-mode .contato-seta {
+  color: #CF7500;
+}
+
+/* ── Modal: botões de link externo com seta diagonal
+   Baseado no MicroKit preview-browser-button ────────────── */
+.btn-externo-setas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 18px;
+  overflow: hidden;
+}
+
+.btn-externo-setas svg {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+
+.seta-sai {
+  transform: rotate(-45deg);
+}
+
+.seta-entra {
+  transform: translate(-16px, 12px) rotate(-45deg);
+}
+
+.btn-externo:hover .seta-sai,
+.btn-externo:focus-visible .seta-sai {
+  transform: translate(16px, -12px) rotate(-45deg);
+}
+
+.btn-externo:hover .seta-entra,
+.btn-externo:focus-visible .seta-entra {
+  transform: rotate(-45deg);
+}
+
+.btn-externo:focus-visible {
+  outline: 2px solid #F0A500;
+  outline-offset: 3px;
+}
+
+/* ── Topo: foto com anel dourado (mesmas proporções do og-cover)
+   e um feixe de luz que percorre o anel devagar ─────────── */
+.foto-perfil {
+  --anel: 3px;
+  --vao: 3px;
+  --fundo-vao: #161513;
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  padding: calc(var(--anel) + var(--vao));
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F0A500, #CF7500);
+}
+
+@media (min-width: 768px) {
+  .foto-perfil {
+    --anel: 5px;
+    --vao: 5px;
+  }
+}
+
+/* o vão escuro entre o anel e a foto */
+.foto-perfil img {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 0 var(--vao) var(--fundo-vao);
+}
+
+/* Feixe: um cone de luz que gira. A camada é o dobro do anel (inset -50%)
+   para cobrir os cantos durante a rotação, e é recortada no círculo do anel
+   (raio = 25% da camada). Só aparece na faixa do anel, porque a foto e o vão
+   ficam por cima. Anima só transform. */
+.foto-perfil::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: 1;
+  background: conic-gradient(from 0deg, transparent 0 70%, rgba(255, 236, 190, .95) 86%, transparent 96%);
+  clip-path: circle(25% at 50% 50%);
+  animation: fotoFeixe 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fotoFeixe {
+  to { transform: rotate(1turn); }
+}
+
+/* brilho dourado suave atrás da foto, como no og-cover */
+.foto-perfil::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(240, 165, 0, .18), rgba(240, 165, 0, 0));
+  pointer-events: none;
+}
+
+body.light-mode .foto-perfil {
+  --fundo-vao: #f4f2ef;
+}
+
+/* ── Conhecimentos: destaque que desliza entre os cards
+   Baseado no MicroKit hover-glide-cards ─────────────────── */
+.glide-camada {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.glide-destaque {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 0;
+  height: 0;
+  border-radius: 0.5rem;
+  background: rgba(240, 165, 0, .16);
+  box-shadow: inset 0 0 0 1px rgba(240, 165, 0, .45);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform .3s cubic-bezier(.32, .72, 0, 1),
+    width .3s cubic-bezier(.32, .72, 0, 1),
+    height .3s cubic-bezier(.32, .72, 0, 1),
+    opacity .18s ease;
+}
+
+.glide-destaque[data-visivel] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .glide-camada {
+    display: none;
+  }
+}
+
+/* texto da esquerda entra suave quando troca de tecnologia */
+#texto-conhecimento.trocou {
+  animation: textoTroca .28s ease-out;
+}
+
+@keyframes textoTroca {
+  from { opacity: .35; transform: translateY(4px); }
+  to   { opacity: 1;   transform: translateY(0); }
+}
+
+/* ── Formação: seta que entra pela esquerda
+   Baseado no MicroKit pricing-slide-link ────────────────── */
+.slide-link {
+  overflow: hidden;
+  gap: 6px;
+}
+
+.slide-link-seta {
+  display: flex;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  transform: translateX(-150%);
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+
+.slide-link-seta svg {
+  width: 16px;
+  height: 16px;
+}
+
+.slide-link-conteudo {
+  transform: translateX(-22px);
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+
+.slide-link:hover .slide-link-seta,
+.slide-link:focus-visible .slide-link-seta,
+.slide-link:hover .slide-link-conteudo,
+.slide-link:focus-visible .slide-link-conteudo {
+  transform: translateX(0);
+}
+
+.slide-link:focus-visible {
+  outline: 2px solid #F0A500;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+/* ── Modal de projeto: entra com fade e leve ampliação ───── */
+#modalProjeto {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+#modalProjeto > div {
+  transform: translateY(10px) scale(.96);
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+
+#modalProjeto.aberto {
+  opacity: 1;
+}
+
+#modalProjeto.aberto > div {
+  transform: none;
+}
+
+/* ── Botão de tema: sol e lua trocam girando ─────────────── */
+.tema-icones {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: #F0A500;
+}
+
+.tema-icones svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .25s ease;
+}
+
+/* tema escuro: mostra o sol (ação = ir para o claro) */
+.icone-lua {
+  opacity: 0;
+  transform: rotate(-90deg) scale(.5);
+}
+
+body.light-mode .icone-sol {
+  opacity: 0;
+  transform: rotate(90deg) scale(.5);
+}
+
+body.light-mode .icone-lua {
+  opacity: 1;
+  transform: none;
+}
+
+body.light-mode .tema-icones {
+  color: #CF7500;
+}
+
+#themeToggle:focus-visible,
+#backToTop:focus-visible {
+  outline: 2px solid #F0A500;
+  outline-offset: 3px;
+}
+
+/* ── Voltar ao topo: anel que mostra o quanto já foi lido ── */
+#backToTop {
+  position: fixed;
+  border-color: transparent;
+}
+
+.progresso-topo {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.progresso-topo circle {
+  fill: none;
+  stroke-width: 2;
+}
+
+.progresso-trilho {
+  stroke: rgba(240, 165, 0, .22);
+}
+
+.progresso-anel {
+  stroke: #F0A500;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+body.light-mode #backToTop {
+  border-color: transparent;
+}
+
+body.light-mode .progresso-anel {
+  stroke: #CF7500;
+}
+
+/* ── Menu do celular e seletor de idioma: entrada suave ──── */
+#mobileMenu:not(.hidden) {
+  animation: menuEntra .25s ease-out;
+}
+
+#mobileMenu:not(.hidden) .mobile-nav-link {
+  animation: menuLink .4s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+#mobileMenu .mobile-nav-link:nth-child(1) { animation-delay: .04s; }
+#mobileMenu .mobile-nav-link:nth-child(2) { animation-delay: .08s; }
+#mobileMenu .mobile-nav-link:nth-child(3) { animation-delay: .12s; }
+#mobileMenu .mobile-nav-link:nth-child(4) { animation-delay: .16s; }
+#mobileMenu .mobile-nav-link:nth-child(5) { animation-delay: .20s; }
+
+@keyframes menuEntra {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes menuLink {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#langMenu:not(.hidden) {
+  animation: idiomaEntra .18s ease-out;
+  transform-origin: top right;
+}
+
+@keyframes idiomaEntra {
+  from { opacity: 0; transform: translateY(-4px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Formação e Certificações ───────────────────────────── */
+.form-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* ícone do tipo (graduação, artigo, certificado), no estilo do selo do CNPJ */
+.form-icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: rgba(240, 165, 0, .12);
+  color: #F0A500;
+}
+
+.form-icone svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* data em pílula */
+.data-pilula {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border: 1px solid rgba(240, 165, 0, .3);
+  border-radius: 999px;
+  color: #C5C5C5;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* artigo do SBES em destaque: borda dourada inteira e selo */
+.form-card--destaque {
+  border-top-width: 1px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+  background-image: linear-gradient(135deg, rgba(240, 165, 0, .07), rgba(240, 165, 0, 0) 45%);
+}
+
+.selo-destaque {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F0A500, #CF7500);
+  color: #161513;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* brilho que acompanha o mouse dentro do card (script.js move com transform) */
+.form-card-luz {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(240, 165, 0, .13), rgba(240, 165, 0, 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.form-card.aceso .form-card-luz {
+  opacity: 1;
+}
+
+body.light-mode .form-icone {
+  background-color: rgba(207, 117, 0, .12);
+  color: #CF7500;
+}
+
+body.light-mode .data-pilula {
+  color: #444444;
+  border-color: rgba(207, 117, 0, .35);
+}
+
+body.light-mode .form-card-luz {
+  background: radial-gradient(closest-side, rgba(207, 117, 0, .12), rgba(207, 117, 0, 0));
+}
+
+/* ── Menos movimento: tudo aparece no estado final ───────── */
+@media (prefers-reduced-motion: reduce) {
+  .form-card-luz {
+    display: none;
+  }
+
+  .foto-perfil::before {
+    animation: none;
+    opacity: 0;
+  }
+
+  .glide-destaque {
+    transition: opacity .01ms;
+  }
+
+  #texto-conhecimento.trocou,
+  #mobileMenu:not(.hidden),
+  #mobileMenu:not(.hidden) .mobile-nav-link,
+  #langMenu:not(.hidden) {
+    animation: none;
+  }
+
+  #modalProjeto,
+  #modalProjeto > div,
+  .slide-link-seta,
+  .slide-link-conteudo,
+  .tema-icones svg {
+    transition: none;
+  }
+
+  .btn-contato::before,
+  .btn-contato-label,
+  .btn-contato-seta,
+  .btn-cv-label,
+  .nav-sublinhado,
+  .timeline-marco::after,
+  .contato-circulo::before,
+  .contato-circulo::after,
+  .contato-icone,
+  .contato-seta,
+  .btn-externo-setas svg {
+    transition: none;
+  }
+
+  .titulo-revela .titulo-texto {
+    opacity: 1;
+    animation: none !important;
+  }
+
+  .titulo-revela::after {
+    display: none;
+  }
 }
